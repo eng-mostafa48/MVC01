@@ -1,0 +1,29 @@
+﻿@model List<MVC01.Models.Product>
+
+<h1>Products Store</h1>
+
+<a asp-action="Create">Add New Product</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.Id</td>
+            <td>@product.Name</td>
+            <td>@product.Price</td>
+            <td>
+                <a asp-action="Details"
+                   asp-route-id="@product.Id">
+                    Details
+                </a>
+            </td>
+        </tr>
+    }
+</table>
