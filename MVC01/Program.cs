@@ -1,3 +1,5 @@
+using MVC01.CustomMiddlewares;
+
 namespace MVC01
 {
     public class Program
@@ -19,6 +21,7 @@ namespace MVC01
                 app.UseHsts();
             }
 
+            app.UseMiddleware<RequestLoggingMiddleware>();
             app.UseHttpsRedirection();
             app.UseRouting();
 
@@ -27,7 +30,7 @@ namespace MVC01
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Products}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
